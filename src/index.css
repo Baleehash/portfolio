@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cyber-cyan: #00f5ff;
+  --color-cyber-purple: #a855f7;
+  --color-cyber-blue: #3b82f6;
+  --color-cyber-pink: #ec4899;
+  --color-cyber-green: #22c55e;
+  --color-dark-900: #0a0a0f;
+  --color-dark-800: #111118;
+  --color-dark-700: #1a1a24;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    width: 100%;
+    background: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    /* Allow scrolling! GSAP ScrollTrigger reads the native scroll. */
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;           /* Firefox */
+    -ms-overflow-style: none;        /* IE/Edge */
+  }
+
+  body {
+    width: 100%;
+    min-height: 100%;
+    background: #0a0a0f;
+  }
+
+  #root {
+    width: 100%;
+    position: relative;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(15, 15, 25, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(0, 245, 255, 0.15);
+    border-radius: 16px;
+    box-shadow:
+      0 0 30px rgba(0, 245, 255, 0.05),
+      inset 0 0 30px rgba(0, 245, 255, 0.02);
+  }
+
+  .glass-card-purple {
+    background: rgba(15, 15, 25, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 16px;
+    box-shadow:
+      0 0 30px rgba(168, 85, 247, 0.05),
+      inset 0 0 30px rgba(168, 85, 247, 0.02);
+  }
+
+  .text-glow-cyan {
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.5), 0 0 40px rgba(0, 245, 255, 0.2);
+  }
+
+  .text-glow-purple {
+    text-shadow: 0 0 10px rgba(168, 85, 247, 0.5), 0 0 40px rgba(168, 85, 247, 0.2);
+  }
+
+  .terminal-text {
+    font-family: var(--font-mono);
+    color: #22c55e;
+    font-size: 11px;
+    line-height: 1.6;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse-slow 4s ease-in-out infinite;
+  }
+
+  @keyframes pulse-slow {
+    0%, 100% { opacity: 0.6; }
+    50% { opacity: 1; }
+  }
+}
